@@ -17,4 +17,15 @@ return llibre;
 return null;
 }
 public List<Libre> getLlibres() { return llibres; }
-}
+//llistar llibros 
+public void llistarLlibres() {
+    // si  jo tiene ningun llubro sale vacio 
+    if (llibres.isEmpty()) {
+        System.out.println("No hi ha llibres");
+    } else
+        //si hay sale una llista con lo que hay 
+        {
+        for (Libre l : llibres) {
+            System.out.println(l);
+        }
+    }}}
