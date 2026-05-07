@@ -28,4 +28,6 @@ public void llistarLlibres() {
         for (Libre l : llibres) {
             System.out.println(l);
         }
-    }}}
+    }
+}
+}

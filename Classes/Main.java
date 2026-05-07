@@ -1,56 +1,27 @@
 package Classes;
+public class Main {
+    public static void main(String[] args) {
 
-import java.util.Scanner;
+        Biblioteca biblioteca = new Biblioteca();
+        //categorias para el llibro
+        String[] categoriesDisponibles = {
+            "Novel·la",
+            "Història",
+            "Ciència",
+            "Infantil",
+            "Altres"
+        };
 
-public class Main{
-    
-    public  static void opciones(){
-        Scanner teclat = new Scanner(System.in);
-        // el usuario le sale opciones que poner 
-        System.out.println("Selecciona una opcion de aquestas");
-        System.out.println("\t 1. Llistar llibres");
-        System.out.println("\t  2. Prestar llibre");
-        System.out.println("\t  3. Buscar llibre");
-        System.out.println("\t 4. Afegir llibre");
-        System.out.println("\t 0. Sortir");
-        int num=teclat.nextInt();
-        
+        // 
+        Libre llibre1 = new Libre("1984", "George Orwell", categoriesDisponibles[0]);
+        Libre llibre2 = new Libre("El petit príncep", "Saint-Exupéry", categoriesDisponibles[3]);
 
-        switch (num) {
-            case 1:
-                for (Libre l : llibres) {
-                System.out.println(l);
-                }   
-            break;
+        biblioteca.afegirLlibre(llibre1);
+        biblioteca.afegirLlibre(llibre2);
 
-            case 2:
-                for (Libre l : llibres) {
-                System.out.println(l);
-                }   
-            break;
+        Usuari usuari = new Usuari("Carla");
+        GestorBiblioteca gestor = new GestorBiblioteca();
 
-            case 3:
-                for (Libre l : llibres) {
-                System.out.println(l);
-                }   
-            break;
-        
-            default:
-                System.out.println("No has seliccionat ningun opcio");
-                break;
-        }
+        gestor.prestarLlibre(usuari, llibre1);
     }
-public static void main(String[] args) {
-  
-
-Biblioteca biblioteca = new Biblioteca();
-Libre llibre1 = new Libre("1984", "George Orwell");
-Libre llibre2 = new Libre("El petit príncep", "Antoine de Saint-Exupéry");
-biblioteca.afegirLlibre(llibre1);
-biblioteca.afegirLlibre(llibre2);
-Usuari usuari = new Usuari("Carla");
-GestorBiblioteca gestor = new GestorBiblioteca();
-gestor.prestarLlibre(usuari, llibre1);
-opciones();
-}
 }
